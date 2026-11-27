@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Open Graph Meta Tags for rich link previews on Telegram, Messenger, WhatsApp -->
+    <meta property="og:title" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ | សុខា វិបុល & ស៊ុត ស្រីតី">
+    <meta property="og:description" content="ថ្ងៃពុធ ទី២៣ ខែធ្នូ ឆ្នាំ២០២៦ វេលាម៉ោង ៤:០០ រសៀល • នៅហាង អាក្លូកាហ្វេ (Aklo Caffee and Tea) ក្រុងដូនកែវ ខេត្តតាកែវ">
+    <meta property="og:type" content="website">
+    <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ — សុខា វិបុល &amp; ស៊ុត ស្រីតី</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Moul (Royal Khmer Display), Kantumruy Pro (Modern Khmer Body), Cormorant Garamond (English Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        moul: ['"Moul"', 'serif'],
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        silk: {
+                            ivory: '#FAF5EA',
+                            cream: '#F3E9D2',
+                            champagne: '#E8D7B5',
+                        },
+                        crimson: {
+                            950: '#2E0209',
+                            900: '#4A0410',
+                            800: '#6B0B1C',
+                            700: '#8A1226',
+                        },
+                        khmergold: {
+                            200: '#F9E7A8',
+                            300: '#F3D06B',
+                            400: '#D4AF37',
+                            500: '#B58E22',
+                            600: '#8F6D13',
+                        },
+                        jade: {
+                            800: '#0F4C3A',
+                            900: '#093326',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Khmer Silk Damask Pattern Overlay */
+        
+        .bg-khmer-silk {
+            background-color: #FAF5EA;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px), radial-gradient(rgba(107, 11, 28, 0.05) 1px, #FAF5EA 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        
+        .bg-royal-crimson {
+            background: radial-gradient(circle at top center, #6B0B1C 0%, #4A0410 55%, #2E0209 100%);
+        }
+        /* Metallic Gold Text Gradient */
+        
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 45%, #F9E7A8 75%, #B58E22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Prevent Khmer Moul font top diacritics (ស្រៈ ិ, ី, ៍) & bottom subscripts (ជើងអក្សរ) from clipping */
+        
+        .font-moul {
+            line-height: 2 !important;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            overflow: visible !important;
+            display: inline-block;
+        }
+        /* Gentle Animations */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.28);
+            }
+            50% {
+                box-shadow: 0 0 42px rgba(243, 208, 107, 0.5);
+            }
+        }
+        
+        .anim-1 {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .anim-2 {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            opacity: 0;
+        }
+        
+        .anim-3 {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .anim-4 {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+            opacity: 0;
+        }
+        
+        .portrait-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+        /* Scroll Reveal */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Edit Mode Visual Highlight */
+        
+        body.edit-mode-active .editable-photo-slot {
+            outline: 2.5px dashed #F3D06B;
+            outline-offset: 4px;
+            cursor: pointer;
+        }
+        
+        body.edit-mode-active .photo-edit-badge {
+            display: flex !important;
+        }
+        /* Hide scrollbars cleanly */
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-khmer-silk text-crimson-950 font-khmer antialiased selection:bg-khmergold-300/40 selection:text-crimson-900 overflow-x-hidden">
+
+    <!-- Hidden File Input used globally when changing any photo -->
+    <input type="file" id="global-photo-input" accept="image/*" class="hidden">
+
+    <!-- =====================================================================
+         EDIT MODE TOP BANNER (Appears when user toggles 'ប្តូររូបភាព / Customize')
+    ====================================================================== -->
+    <div id="edit-mode-banner" class="hidden fixed top-14 sm:top-16 inset-x-0 z-40 bg-jade-900 text-silk-ivory border-b border-khmergold-400/50 px-4 py-2.5 shadow-lg">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-khmergold-300 animate-ping"></span>
+                <span><strong>របៀបកែប្រែ (Edit Mode):</strong> ចុចលើរូបភាពណាមួយដើម្បីប្តូររូបថ្មី • Tap any photo to upload yours</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openDetailsModal()" class="px-3 py-1 rounded-full bg-khmergold-400 text-crimson-950 font-bold hover:bg-khmergold-300 transition">
+                    កែឈ្មោះ &amp; ថ្ងៃការ (Edit Names)
+                </button>
+                <button type="button" onclick="resetCustomData()" class="px-3 py-1 rounded-full bg-crimson-800 text-silk-ivory hover:bg-crimson-700 transition border border-khmergold-400/30">
+                    កំណត់ឡើងវិញ (Reset)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-crimson-900/95 backdrop-blur-md border-b border-khmergold-400/30 text-silk-ivory shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+            <!-- Royal Khmer Monogram (BJ from Invitation Card) -->
+            <a href="#top" class="flex items-center gap-2 font-serif italic font-bold text-lg sm:text-xl text-khmergold-300 tracking-wide">
+                <span class="px-2.5 py-0.5 rounded-full bg-jade-900 border border-khmergold-400/50 text-khmergold-200" id="nav-monogram">BJ</span>
+                <span class="font-khmer not-italic text-xs sm:text-sm text-silk-cream hidden xs:inline">វិបុល &amp; ស្រីតី</span>
+            </a>
+
+            <!-- Bilingual Nav Links -->
+            <nav aria-label="Primary Navigation" class="flex items-center space-x-4 sm:space-x-7 overflow-x-auto no-scrollbar py-1 text-xs sm:text-sm">
+                <a href="#ceremony" class="hover:text-khmergold-300 transition-colors whitespace-nowrap">កម្មវិធីបុណ្យ <span class="hidden md:inline font-serif italic text-khmergold-200/80">(Schedule)</span></a>
+                <a href="#gallery" class="hover:text-khmergold-300 transition-colors whitespace-nowrap">កម្រងរូបភាព <span class="hidden md:inline font-serif italic text-khmergold-200/80">(Gallery)</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         1. ROYAL KHMER HERO / INVITATION COVER ('សិរីមង្គលអាពាហ៍ពិពាហ៍')
+    ====================================================================== -->
+    <section id="top" class="relative min-h-screen bg-royal-crimson text-silk-ivory pt-24 pb-20 px-4 sm:px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+
+        <!-- Intricate Kbach Khmer Corner Ornaments (Inline SVG) -->
+        <svg class="absolute top-16 left-2 sm:left-6 w-28 sm:w-44 h-28 sm:h-44 text-khmergold-400/35 pointer-events-none" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 152V28C8 16.9543 16.9543 8 28 8H152" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 140V34C18 25.1634 25.1634 18 34 18H140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Kbach Flame Lotus Motif -->
+            <path d="M24 24C45 24 58 32 68 48C50 48 38 42 24 24Z" fill="currentColor"/>
+            <path d="M24 24C24 45 32 58 48 68C48 50 42 38 24 24Z" fill="currentColor"/>
+            <circle cx="24" cy="24" r="5" fill="#F3D06B"/>
+            <path d="M76 20C92 20 104 26 112 36C98 36 86 30 76 20Z" fill="currentColor" fill-opacity="0.7"/>
+            <path d="M20 76C20 92 26 104 36 112C36 98 30 86 20 76Z" fill="currentColor" fill-opacity="0.7"/>
+        </svg>
+
+        <svg class="absolute top-16 right-2 sm:right-6 w-28 sm:w-44 h-28 sm:h-44 text-khmergold-400/35 pointer-events-none scale-x-[-1]" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 152V28C8 16.9543 16.9543 8 28 8H152" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 140V34C18 25.1634 25.1634 18 34 18H140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+            <path d="M24 24C45 24 58 32 68 48C50 48 38 42 24 24Z" fill="currentColor"/>
+            <path d="M24 24C24 45 32 58 48 68C48 50 42 38 24 24Z" fill="currentColor"/>
+            <circle cx="24" cy="24" r="5" fill="#F3D06B"/>
+            <path d="M76 20C92 20 104 26 112 36C98 36 86 30 76 20Z" fill="currentColor" fill-opacity="0.7"/>
+            <path d="M20 76C20 92 26 104 36 112C36 98 30 86 20 76Z" fill="currentColor" fill-opacity="0.7"/>
+        </svg>
+
+        <!-- Main Royal Invitation Frame -->
+        <div class="relative z-10 max-w-3xl w-full mx-auto px-5 py-10 sm:px-12 sm:py-14 rounded-3xl border-2 border-khmergold-400/45 bg-crimson-950/60 backdrop-blur-sm shadow-2xl">
+
+            <!-- Royal Lotus Crown Emblem -->
+            <div class="anim-1 flex justify-center mb-3">
+                <svg class="w-16 h-10 text-khmergold-300" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M50 6C44 20 42 32 50 46C58 32 56 20 50 6Z" fill="currentColor"/>
+                    <path d="M35 16C32 28 35 38 46 47C42 35 40 26 35 16Z" fill="currentColor" fill-opacity="0.85"/>
+                    <path d="M65 16C68 28 65 38 54 47C58 35 60 26 65 16Z" fill="currentColor" fill-opacity="0.85"/>
+                    <path d="M20 28C22 38 28 45 42 49C34 40 28 34 20 28Z" fill="currentColor" fill-opacity="0.65"/>
+                    <path d="M80 28C78 38 72 45 58 49C66 40 72 34 80 28Z" fill="currentColor" fill-opacity="0.65"/>
+                    <path d="M15 52H85" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Traditional Khmer Header -->
+            <h1 class="anim-1 font-moul text-xl sm:text-4xl md:text-5xl text-gold-gradient tracking-normal py-2 px-1">
+                សិរីមង្គលអាពាហ៍ពិពាហ៍
+            </h1>
+            <p class="anim-1 font-serif italic text-base sm:text-xl text-khmergold-200/90 tracking-[0.2em] uppercase mt-1">
+                Royal Khmer Wedding Invitation
+            </p>
+
+            <!-- Parents' Names (Exact from សំបុត្រការ) -->
+            <div class="anim-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 text-xs sm:text-sm text-silk-cream/95 mt-6 pt-5 border-t border-khmergold-400/25">
+                <div class="p-3 rounded-2xl bg-crimson-900/45 border border-khmergold-400/20">
+                    <p class="text-khmergold-300 font-semibold text-xs">មាតាបិតាខាងប្រុស (Groom's Parents)</p>
+                    <p id="groom-parents-display" class="mt-1.5 font-medium leading-relaxed">លោក ណុប សុខា<br>លោកស្រី អៀម សុភាព</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-crimson-900/45 border border-khmergold-400/20">
+                    <p class="text-khmergold-300 font-semibold text-xs">មាតាបិតាខាងស្រី (Bride's Parents)</p>
+                    <p id="bride-parents-display" class="mt-1.5 font-medium leading-relaxed">លោក ស៊ុត បូរ៉ា<br>លោកស្រី ញ៉េប ធីតា</p>
+                </div>
+            </div>
+
+            <!-- Royal Arch / Circular Couple Portrait (Click to Change Photo!) -->
+            <div class="anim-2 my-7 flex flex-col items-center">
+                <div onclick="triggerPhotoUpload('hero')" class="editable-photo-slot group relative w-48 h-60 sm:w-56 sm:h-72 rounded-t-full rounded-b-3xl p-1.5 bg-gradient-to-b from-khmergold-300 via-khmergold-400 to-khmergold-600 portrait-glow cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+                    title="ចុចដើម្បីប្តូររូបភាពគូស្នេហ៍ / Click to change couple portrait">
+                    <div class="w-full h-full rounded-t-full rounded-b-[20px] overflow-hidden bg-crimson-900 relative">
+                        <img id="photo-hero" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85" onerror="this.src='https://placehold.co/600x750/6B0B1C/F3D06B?text=Couple+Portrait'" alt="Groom and Bride Portrait" class="w-full h-full object-cover">
+
+                        <!-- Hover / Edit Mode Overlay -->
+                        <div class="photo-edit-badge hidden group-hover:flex absolute inset-0 bg-crimson-950/65 backdrop-blur-[2px] flex-col items-center justify-center p-3 text-center transition-opacity">
+                            <svg class="w-7 h-7 text-khmergold-300 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="text-xs font-bold text-khmergold-200">ប្តូររូបភាពគូស្នេហ៍</span>
+                            <span class="text-[11px] text-silk-ivory/85">Tap to Change Photo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Groom & Bride Names (Exact from សំបុត្រការ) -->
+            <div class="anim-3 space-y-2">
+                <p class="text-xs sm:text-sm text-khmergold-200/90 leading-relaxed max-w-2xl mx-auto">
+                    <span class="block font-bold text-khmergold-300 text-sm sm:text-base mb-1">មានកិត្តិយសសូមគោរពអញ្ជើញ</span> ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាងកញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីចម្រើនពរជ័យ សិរីសួស្តី ជ័យមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍
+                    កូនប្រុស - ស្រី របស់យើងខ្ញុំ
+                </p>
+                <div class="pt-4 pb-1 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-widest text-khmergold-300">កូនប្រុសនាម • កូនប្រុស (GROOM)</span>
+                        <h2 id="groom-name-kh" class="font-moul text-xl sm:text-3xl text-silk-ivory mt-1">សុខា វិបុល</h2>
+                        <p id="groom-name-en" class="font-serif font-semibold tracking-wider text-base sm:text-xl text-jade-800 bg-khmergold-200/95 px-3 py-0.5 rounded-full inline-block mt-1">SOKHA VIBOL</p>
+                    </div>
+
+                    <!-- Emerald & Gold 'BJ' Monogram Emblem (From Invitation Card) -->
+                    <div class="my-1 sm:my-0 flex flex-col items-center">
+                        <span class="text-[11px] text-khmergold-300 mb-1">ជាគូនឹង</span>
+                        <div id="hero-monogram-badge" class="w-14 h-14 rounded-full border-2 border-khmergold-300 bg-jade-900 shadow-lg flex items-center justify-center font-serif italic font-bold text-2xl text-khmergold-200">
+                            BJ
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-widest text-khmergold-300">កូនស្រីនាម • កូនស្រី (BRIDE)</span>
+                        <h2 id="bride-name-kh" class="font-moul text-xl sm:text-3xl text-silk-ivory mt-1">ស៊ុត ស្រីតី</h2>
+                        <p id="bride-name-en" class="font-serif font-semibold tracking-wider text-base sm:text-xl text-jade-800 bg-khmergold-200/95 px-3 py-0.5 rounded-full inline-block mt-1">SUTH SREY TEY</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auspicious Wedding Date & Location (Exact from សំបុត្រការ) -->
+            <div class="anim-3 mt-6 py-4 px-4 sm:px-6 rounded-2xl bg-crimson-900/80 border border-khmergold-400/35 space-y-1.5">
+                <p class="text-xs text-khmergold-200/85">និងពិសាភោជនីយអាហារ ដែលនឹងប្រព្រឹត្តទៅនៅ</p>
+                <p id="wedding-date-kh" class="font-semibold text-sm sm:text-base text-khmergold-300 leading-relaxed">
+                    ថ្ងៃ ពុធ ទី ២៣ ខែ ធ្នូ ឆ្នាំ ២០២៦ ត្រូវនឹងថ្ងៃ ១៤កើត ខែ មិគសិរ ឆ្នាំ មមី អដ្ឋស័ក ព.ស ២៥៧០
+                </p>
+                <p id="wedding-time-venue-kh" class="text-xs sm:text-sm text-silk-ivory leading-relaxed">
+                    វេលាម៉ោង ៤:០០ រសៀល ស្ថិតនៅគេហដ្ឋានខាងប្រុស ភូមិផ្សារតាកែវ សង្កាត់រកាក្នុង ក្រុងដូនកែវ ខេត្តតាកែវ (នៅហាង អាក្លូកាហ្វេ Aklo Caffee and Tea) ដោយមេត្រីភាព។
+                </p>
+                <p id="wedding-date-en" class="font-serif font-semibold text-base sm:text-lg text-khmergold-200 pt-1">
+                    On Wednesday 23<sup>rd</sup> December 2026, 4:00 pm
+                </p>
+            </div>
+
+            <!-- Bilingual Live Countdown Timer -->
+            <div class="anim-4 grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mt-7">
+                <div class="rounded-2xl bg-crimson-900/90 border border-khmergold-400/35 py-3 px-1.5">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-khmergold-300">00</span>
+                    <span class="block text-[11px] text-silk-cream mt-0.5">ថ្ងៃ <span class="text-khmergold-200/75 text-[10px]">Days</span></span>
+                </div>
+                <div class="rounded-2xl bg-crimson-900/90 border border-khmergold-400/35 py-3 px-1.5">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-khmergold-300">00</span>
+                    <span class="block text-[11px] text-silk-cream mt-0.5">ម៉ោង <span class="text-khmergold-200/75 text-[10px]">Hours</span></span>
+                </div>
+                <div class="rounded-2xl bg-crimson-900/90 border border-khmergold-400/35 py-3 px-1.5">
+                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-khmergold-300">00</span>
+                    <span class="block text-[11px] text-silk-cream mt-0.5">នាទី <span class="text-khmergold-200/75 text-[10px]">Mins</span></span>
+                </div>
+                <div class="rounded-2xl bg-crimson-900/90 border border-khmergold-400/35 py-3 px-1.5">
+                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-khmergold-300">00</span>
+                    <span class="block text-[11px] text-silk-cream mt-0.5">វិនាទី <span class="text-khmergold-200/75 text-[10px]">Secs</span></span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="anim-4 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="#ceremony" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-khmergold-400 via-khmergold-300 to-khmergold-400 text-crimson-950 font-bold text-sm shadow-lg hover:brightness-105 active:scale-[0.99] transition">
+                    កម្មវិធីមង្គលការ • Wedding Schedule
+                </a>
+                <a href="#gallery" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-khmergold-400/50 bg-crimson-900/60 text-khmergold-200 hover:bg-crimson-800 text-sm transition">
+                    កម្រងរូបភាព • Photo Gallery
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. TRADITIONAL KHMER CEREMONY SCHEDULE ('កម្មវិធីមង្គលការ')
+    ====================================================================== -->
+    <section id="ceremony" class="py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-crimson-700 font-bold">Traditional Khmer Wedding Rituals</span>
+            <h2 class="font-moul text-2xl sm:text-4xl text-crimson-900 mt-2">កម្មវិធីមង្គលការ</h2>
+            <!-- Decorative Kbach Divider -->
+            <div class="flex items-center justify-center gap-3 mt-4">
+                <span class="h-px w-16 bg-khmergold-500/60"></span>
+                <span class="w-2.5 h-2.5 rotate-45 bg-khmergold-400"></span>
+                <span class="h-px w-16 bg-khmergold-500/60"></span>
+            </div>
+        </div>
+
+        <!-- 5 Authentic Khmer Wedding Ritual Cards -->
+        <div class="space-y-4 sm:space-y-5 reveal">
+
+            <!-- Ritual 1: ពិធីហែជំនួន -->
+            <div class="rounded-2xl bg-white/90 border border-khmergold-400/35 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-khmergold-500 transition">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-900 text-khmergold-300 flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Golden Tray / Fruit Offering Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 15h16l-2 4H6l-2-4zM12 4c-3.5 0-6 2.5-6 6h12c0-3.5-2.5-6-6-6zM12 2v2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-crimson-900">ពិធីហែជំនួន (កំណត់)</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-crimson-700">Groom's Procession &amp; Fruit Gift Parade</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">ពិធីជួបជុំភ្ញៀវកិត្តិយស និងហែជំនួនចូលរោងជ័យតាមប្រពៃណីខ្មែរ។</p>
+                    </div>
+                </div>
+                <div class="sm:text-right shrink-0 pl-16 sm:pl-0">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-silk-cream border border-khmergold-400/40 text-crimson-900 font-bold text-xs sm:text-sm">
+                        ម៉ោង ០៧:០០ ព្រឹក &bull; 07:00 AM
+                    </span>
+                </div>
+            </div>
+
+            <!-- Ritual 2: ពិធីសែនព្រេន និងបំពាក់ចិញ្ចៀន -->
+            <div class="rounded-2xl bg-white/90 border border-khmergold-400/35 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-khmergold-500 transition">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-900 text-khmergold-300 flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Interlocking Rings Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <circle cx="9" cy="13" r="4.5"/>
+                            <circle cx="15" cy="13" r="4.5"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4l1.5 2L12 8l-1.5-2L12 4z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-crimson-900">ពិធីសែនព្រេន និងបំពាក់ចិញ្ចៀន</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-crimson-700">Ancestral Blessing &amp; Ring Exchange</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">ពិធីគោរពវិញ្ញាណក្ខន្ធបុព្វការីជន និងបំពាក់ចិញ្ចៀនភ្ជាប់និស្ស័យគូស្វាមីភរិយាថ្មី។</p>
+                    </div>
+                </div>
+                <div class="sm:text-right shrink-0 pl-16 sm:pl-0">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-silk-cream border border-khmergold-400/40 text-crimson-900 font-bold text-xs sm:text-sm">
+                        ម៉ោង ០៨:៣០ ព្រឹក &bull; 08:30 AM
+                    </span>
+                </div>
+            </div>
+
+            <!-- Ritual 3: ពិធីកាត់សក់បង្កក់សិរី -->
+            <div class="rounded-2xl bg-white/90 border border-khmergold-400/35 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-khmergold-500 transition">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-900 text-khmergold-300 flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Scissors / Blessing Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <circle cx="6" cy="6" r="3"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-crimson-900">ពិធីកាត់សក់បង្កក់សិរី</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-crimson-700">Traditional Hair Cutting &amp; Cleansing Ceremony</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">ពិធីកាត់សក់បង្កក់សិរីសួស្តី ជូនពរជ័យដល់កូនកំលោះ និងកូនក្រមុំ។</p>
+                    </div>
+                </div>
+                <div class="sm:text-right shrink-0 pl-16 sm:pl-0">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-silk-cream border border-khmergold-400/40 text-crimson-900 font-bold text-xs sm:text-sm">
+                        ម៉ោង ១០:០០ ព្រឹក &bull; 10:00 AM
+                    </span>
+                </div>
+            </div>
+
+            <!-- Ritual 4: ពិធីបង្វិលពពិល និងចងដៃ -->
+            <div class="rounded-2xl bg-white/90 border border-khmergold-400/35 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-khmergold-500 transition">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-900 text-khmergold-300 flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Popil Candle Flame Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 19h10M9 22h6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-crimson-900">ពិធីបង្វិលពពិល និងចងដៃ</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-crimson-700">Popil Candle Blessing &amp; Sacred Wrist Tying</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">ពិធីបង្វិលពពិលជុំវិញគូស្វាមីភរិយា និងចងអំបោះក្រហមប្រសិទ្ធពរជ័យ។</p>
+                    </div>
+                </div>
+                <div class="sm:text-right shrink-0 pl-16 sm:pl-0">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-silk-cream border border-khmergold-400/40 text-crimson-900 font-bold text-xs sm:text-sm">
+                        ម៉ោង ១១:៣០ ព្រឹក &bull; 11:30 AM
+                    </span>
+                </div>
+            </div>
+
+            <!-- Ritual 5: ពិធីពិសាភោជនាហារពេលល្ងាច -->
+            <div class="rounded-2xl bg-gradient-to-r from-crimson-900 to-crimson-800 text-silk-ivory border border-khmergold-400/50 p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-khmergold-400 text-crimson-950 flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Banquet Toast Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 15v6M7 3h10l-1 6a4 4 0 01-8 0L7 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-khmergold-300">ពិធីពិសាភោជនីយអាហារពេលល្ងាច</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-silk-cream/90">Evening Wedding Banquet &amp; Reception</p>
+                        <p class="text-xs sm:text-sm text-silk-cream/85 mt-1">ស្ថិតនៅគេហដ្ឋានខាងប្រុស ភូមិផ្សារតាកែវ សង្កាត់រកាក្នុង ក្រុងដូនកែវ ខេត្តតាកែវ (នៅហាង អាក្លូកាហ្វេ Aklo Caffee and Tea)</p>
+                    </div>
+                </div>
+                <div class="sm:text-right shrink-0 pl-16 sm:pl-0">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-khmergold-400 text-crimson-950 font-bold text-xs sm:text-sm">
+                        វេលាម៉ោង ៤:០០ រសៀល &bull; 4:00 PM
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Venue & Google Maps Card (Exact Takeo Venue from សំបុត្រការ) -->
+        <div class="mt-8 rounded-3xl bg-white/95 p-6 sm:p-8 border-2 border-khmergold-400/40 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+            <div class="text-center sm:text-left">
+                <span class="text-xs uppercase tracking-[0.2em] text-jade-800 font-bold">ទីតាំងប្រារព្ធពិធី &bull; Wedding Venue</span>
+                <h4 id="venue-name-display" class="font-moul text-base sm:text-xl text-crimson-900 mt-1.5 leading-relaxed">គេហដ្ឋានខាងប្រុស — ហាង អាក្លូកាហ្វេ (Aklo Caffee and Tea)</h4>
+                <p id="venue-address-display" class="text-xs sm:text-sm text-stone-700 mt-1">ភូមិផ្សារតាកែវ សង្កាត់រកាក្នុង ក្រុងដូនកែវ ខេត្តតាកែវ &bull; Phsar Takeo, Roka Knong, Krong Doun Kaev, Takeo</p>
+            </div>
+
+            <a id="venue-map-link" href="https://www.google.com/maps/search/?api=1&query=Aklo+Caffee+and+Tea+Doun+Kaev+Takeo+Cambodia" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-jade-800 hover:bg-jade-900 text-silk-ivory font-bold text-xs sm:text-sm transition shadow-sm shrink-0">
+                <svg class="w-4 h-4 text-khmergold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg> បើកផែនទី Google Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PHOTO GALLERY ('កម្រងរូបភាពអនុស្សាវរីយ៍') WITH DIRECT PHOTO CHANGE
+    ====================================================================== -->
+    <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 bg-silk-cream/70 border-y border-khmergold-400/25">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-crimson-700 font-bold">Pre-Wedding &amp; Traditional Portraits</span>
+                <h2 class="font-moul text-2xl sm:text-4xl text-crimson-900 mt-2">កម្រងរូបភាពអនុស្សាវរីយ៍</h2>
+                <p class="text-xs sm:text-sm text-stone-600 mt-3">
+                    ចុចលើរូបភាពដើម្បីពង្រីកធំ ឬចុចប៊ូតុង <span class="font-bold text-crimson-800">«ប្តូររូបភាព»</span> ខាងក្រោមដើម្បីដាក់រូបរបស់អ្នក
+                </p>
+
+                <!-- Quick Toggle Edit Mode Button right above gallery -->
+                <div class="mt-5">
+                    <button type="button" onclick="toggleEditMode()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson-900 hover:bg-crimson-800 text-khmergold-200 text-xs sm:text-sm font-semibold border border-khmergold-400/50 shadow-sm transition">
+                        <svg class="w-4 h-4 text-khmergold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="gallery-edit-btn-text">បើកមុខងារប្តូររូបភាព (Change Photos)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6-Photo Royal Gold Framed Grid -->
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 reveal">
+                <!-- Rendered dynamically by JS so uploaded photos & lightbox stay synced -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-crimson-950 text-silk-ivory py-12 px-4 text-center border-t-2 border-khmergold-400/40">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-jade-900 border border-khmergold-400/60 font-serif italic font-bold text-xl text-khmergold-300 mb-3">BJ</div>
+        <p id="footer-names" class="font-moul text-lg sm:text-xl text-khmergold-300">សុខា វិបុល &amp; ស៊ុត ស្រីតី</p>
+        <p class="font-serif italic text-sm text-khmergold-200/80 mt-1">SOKHA VIBOL &amp; SUTH SREY TEY &bull; Wednesday 23<sup>rd</sup> December 2026</p>
+    </footer>
+
+    <!-- =====================================================================
+         FLOATING ACTION BUTTONS (Bottom-Left: Customize/Edit Photos | Bottom-Right: Share Link)
+    ====================================================================== -->
+    <!-- Bottom-Left: Customize / Change Photos Toggle -->
+    <button id="toggle-edit-btn" type="button" onclick="toggleEditMode()" aria-label="Customize Photos and Names" class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-jade-900/95 hover:bg-jade-800 text-silk-ivory backdrop-blur-md shadow-lg border border-khmergold-400/50 transition active:scale-95">
+        <svg class="w-4 h-4 text-khmergold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        <span id="floating-edit-label" class="text-xs font-bold">ប្តូររូបភាព</span>
+    </button>
+
+    <!-- Bottom-Right: Share Invitation Link -->
+    <button id="share-btn" type="button" aria-label="Share Invitation Link" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-crimson-900/95 hover:bg-crimson-800 text-khmergold-200 backdrop-blur-md shadow-lg border border-khmergold-400/50 transition active:scale-95">
+        <svg class="w-4 h-4 text-khmergold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+        </svg>
+        <span class="text-xs font-bold">ចែករំលែកធៀបការ • Share</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-crimson-950 text-khmergold-200 text-xs sm:text-sm shadow-xl border border-khmergold-400/60">
+        <svg class="w-4 h-4 text-khmergold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">បានចម្លងតំណភ្ជាប់ធៀបការ! • Invitation link copied!</span>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOMIZE COUPLE DETAILS MODAL
+    ====================================================================== -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden bg-crimson-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-silk-ivory border-2 border-khmergold-400 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-khmergold-400/30 pb-3 mb-5">
+                <h3 class="font-moul text-lg text-crimson-900">កែប្រែព័ត៌មានគូស្នេហ៍</h3>
+                <button type="button" onclick="closeDetailsModal()" class="text-stone-500 hover:text-crimson-900 text-xl font-bold px-2">&times;</button>
+            </div>
+
+            <form id="details-form" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-crimson-900 mb-1">ឈ្មោះកូនកំលោះ (ខ្មែរ)</label>
+                        <input type="text" id="input-groom-kh" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-crimson-900 mb-1">Groom Name (English)</label>
+                        <input type="text" id="input-groom-en" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-crimson-900 mb-1">ឈ្មោះកូនក្រមុំ (ខ្មែរ)</label>
+                        <input type="text" id="input-bride-kh" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-crimson-900 mb-1">Bride Name (English)</label>
+                        <input type="text" id="input-bride-en" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-crimson-900 mb-1">មាតាបិតាកូនកំលោះ (Groom's Parents)</label>
+                    <input type="text" id="input-groom-parents" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-crimson-900 mb-1">មាតាបិតាកូនក្រមុំ (Bride's Parents)</label>
+                    <input type="text" id="input-bride-parents" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-crimson-900 mb-1">ទីតាំងកម្មវិធី (Venue Name)</label>
+                    <input type="text" id="input-venue" class="w-full px-3 py-2.5 rounded-xl border border-khmergold-400/50 bg-white">
+                </div>
+
+                <div class="pt-3 flex justify-end gap-2">
+                    <button type="button" onclick="closeDetailsModal()" class="px-4 py-2.5 rounded-full border border-stone-300 text-stone-700 font-semibold">បោះបង់</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-crimson-900 text-khmergold-200 font-bold">រក្សាទុក (Save)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         PHOTO LIGHTBOX MODAL
+    ====================================================================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-crimson-950/95 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <button type="button" onclick="closeLightbox()" aria-label="Close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-khmergold-200 flex items-center justify-center text-2xl">&times;</button>
+        <button type="button" onclick="changeLightbox(-1)" aria-label="Previous" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-khmergold-200 flex items-center justify-center">&#10094;</button>
+        <div class="max-w-3xl max-h-[85vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[75vh] w-auto rounded-2xl border-2 border-khmergold-400/50 shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-khmergold-200 text-sm sm:text-base mt-4 text-center"></p>
+        </div>
+        <button type="button" onclick="changeLightbox(1)" aria-label="Next" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-khmergold-200 flex items-center justify-center">&#10095;</button>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: KHMER CONFIG, CANVAS IMAGE UPLOADER, RSVP & WISHES
+    ====================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+                                                                                                                                                                                                                                                   1. DEFAULT WEDDING CONFIG (PRE-FILLED FROM សំបុត្រការ)
+                                                                                                                                                                                                                                                ------------------------------------------------------------------- */
+        const DEFAULT_WEDDING_DATA = {
+            groomKh: "សុខា វិបុល",
+            groomEn: "SOKHA VIBOL",
+            brideKh: "ស៊ុត ស្រីតី",
+            brideEn: "SUTH SREY TEY",
+            monogram: "BJ",
+            groomParents: "លោក ណុប សុខា និង លោកស្រី អៀម សុភាព",
+            brideParents: "លោក ស៊ុត បូរ៉ា និង លោកស្រី ញ៉េប ធីតា",
+            weddingDateISO: "2026-12-23T16:00:00",
+            weddingDateKh: "ថ្ងៃ ពុធ ទី ២៣ ខែ ធ្នូ ឆ្នាំ ២០២៦ ត្រូវនឹងថ្ងៃ ១៤កើត ខែ មិគសិរ ឆ្នាំ មមី អដ្ឋស័ក ព.ស ២៥៧០",
+            weddingDateEn: "On Wednesday 23rd December 2026, 4:00 pm",
+            venueName: "គេហដ្ឋានខាងប្រុស — ហាង អាក្លូកាហ្វេ (Aklo Caffee and Tea)",
+            venueAddress: "ភូមិផ្សារតាកែវ សង្កាត់រកាក្នុង ក្រុងដូនកែវ ខេត្តតាកែវ • Phsar Takeo, Roka Knong, Krong Doun Kaev, Takeo",
+            heroPhoto: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85",
+            gallery: [{
+                src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+                caption: "អនុស្សាវរីយ៍ថ្ងៃភ្ជាប់ពាក្យ • Engagement Portrait"
+            }, {
+                src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+                caption: "ក្តីស្រឡាញ់ដ៏បរិសុទ្ធ • Walking Together"
+            }, {
+                src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80",
+                caption: "ចិញ្ចៀនភ្ជាប់និស្ស័យ • Sacred Rings"
+            }, {
+                src: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80",
+                caption: "ស្នាមញញឹមនៃសុភមង្គល • Joyful Moments"
+            }, {
+                src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+                caption: "ផ្កាស្លា និងពិធីមង្គល • Floral Blessings"
+            }, {
+                src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+                caption: "រួមដំណើរជីវិតជាមួយគ្នា • Forever Starts Here"
+            }]
+        };
+
+        const CUSTOM_STORAGE_KEY = 'khmer_wedding_vibol_sreytey_v1';
+        let weddingData = loadWeddingData();
+        let isEditMode = false;
+        let activeUploadTarget = null; // 'hero' or gallery index 0..5
+
+        function loadWeddingData() {
+            try {
+                const saved = localStorage.getItem(CUSTOM_STORAGE_KEY);
+                if (saved) {
+                    return {...DEFAULT_WEDDING_DATA,
+                        ...JSON.parse(saved)
+                    };
+                }
+            } catch (e) {
+                console.warn('Could not load saved wedding customizations:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+        }
+
+        function saveWeddingData() {
+            try {
+                localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(weddingData));
+            } catch (e) {
+                showToast("រូបភាពធំពេក! សូមជ្រើសរើសរូបភាពតូចជាងនេះ • Storage full, try a smaller photo.");
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           2. RENDER PAGE CONTENT & GALLERY
+        ------------------------------------------------------------------- */
+        function renderAllContent() {
+            document.getElementById('groom-name-kh').textContent = weddingData.groomKh;
+            document.getElementById('groom-name-en').textContent = weddingData.groomEn;
+            document.getElementById('bride-name-kh').textContent = weddingData.brideKh;
+            document.getElementById('bride-name-en').textContent = weddingData.brideEn;
+            document.getElementById('groom-parents-display').innerHTML = weddingData.groomParents.replace(' និង ', '<br>');
+            document.getElementById('bride-parents-display').innerHTML = weddingData.brideParents.replace(' និង ', '<br>');
+            document.getElementById('wedding-date-kh').textContent = weddingData.weddingDateKh;
+            document.getElementById('wedding-date-en').textContent = weddingData.weddingDateEn;
+            document.getElementById('venue-name-display').textContent = weddingData.venueName;
+            document.getElementById('venue-address-display').textContent = weddingData.venueAddress;
+            document.getElementById('footer-names').textContent = `${weddingData.groomKh} & ${weddingData.brideKh}`;
+
+            document.getElementById('nav-monogram').textContent = weddingData.monogram || 'BJ';
+            document.getElementById('hero-monogram-badge').textContent = weddingData.monogram || 'BJ';
+
+            // Hero Photo
+            document.getElementById('photo-hero').src = weddingData.heroPhoto;
+
+            // Render 6 Gallery Cards
+            const galleryGrid = document.getElementById('gallery-grid');
+            galleryGrid.innerHTML = '';
+
+            weddingData.gallery.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'editable-photo-slot group relative aspect-[4/5] rounded-2xl p-1 bg-gradient-to-b from-khmergold-300 via-khmergold-400 to-khmergold-600 shadow-md overflow-hidden cursor-pointer';
+                card.innerHTML = `
+                    <div class="relative w-full h-full rounded-[13px] overflow-hidden bg-crimson-900">
+                        <img src="${item.src}"
+                             onerror="this.src='https://placehold.co/600x750/6B0B1C/F3D06B?text=Photo+${index + 1}'"
+                             alt="${item.caption}"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        
+                        <!-- Edit Mode / Hover Upload Badge -->
+                        <div class="photo-edit-badge hidden absolute inset-0 bg-crimson-950/70 backdrop-blur-[2px] flex-col items-center justify-center p-3 text-center">
+                            <svg class="w-7 h-7 text-khmergold-300 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            <span class="text-xs font-bold text-khmergold-200">ប្តូររូបភាពទី ${index + 1}</span>
+                            <span class="text-[11px] text-silk-ivory/80">Tap to Replace Photo</span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    if (isEditMode) {
+                        triggerPhotoUpload(index);
+                    } else {
+                        openLightbox(index);
+                    }
+                });
+
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        renderAllContent();
+
+        /* -------------------------------------------------------------------
+           3. PHOTO UPLOAD & CANVAS COMPRESSION ('CAN CHANGE PHOTO')
+        ------------------------------------------------------------------- */
+        const globalPhotoInput = document.getElementById('global-photo-input');
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle('edit-mode-active', isEditMode);
+            document.getElementById('edit-mode-banner').classList.toggle('hidden', !isEditMode);
+
+            document.getElementById('floating-edit-label').textContent = isEditMode ? 'រួចរាល់ (Done)' : 'ប្តូររូបភាព';
+            document.getElementById('gallery-edit-btn-text').textContent = isEditMode ?
+                'បិទមុខងារប្តូររូបភាព (Done Editing)' :
+                'បើកមុខងារប្តូររូបភាព (Change Photos)';
+
+            if (isEditMode) {
+                showToast("ចុចលើរូបភាពណាមួយដើម្បីជ្រើសរើសរូបថ្មីពីទូរស័ព្ទ • Tap any photo to upload yours!");
+            }
+        }
+
+        function triggerPhotoUpload(target) {
+            activeUploadTarget = target;
+            globalPhotoInput.value = '';
+            globalPhotoInput.click();
+        }
+
+        // Compress uploaded image via HTML5 Canvas so it saves smoothly to localStorage
+        globalPhotoInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 900;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > MAX_DIM) {
+                        height = Math.round((height * MAX_DIM) / width);
+                        width = MAX_DIM;
+                    } else if (height > MAX_DIM) {
+                        width = Math.round((width * MAX_DIM) / height);
+                        height = MAX_DIM;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+                    if (activeUploadTarget === 'hero') {
+                        weddingData.heroPhoto = compressedDataUrl;
+                    } else if (typeof activeUploadTarget === 'number') {
+                        weddingData.gallery[activeUploadTarget].src = compressedDataUrl;
+                    }
+
+                    saveWeddingData();
+                    renderAllContent();
+                    showToast("បានផ្លាស់ប្តូររូបភាពដោយជោគជ័យ! • Photo updated!");
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        /* -------------------------------------------------------------------
+           4. EDIT COUPLE NAMES & DETAILS MODAL
+        ------------------------------------------------------------------- */
+        function openDetailsModal() {
+            document.getElementById('input-groom-kh').value = weddingData.groomKh;
+            document.getElementById('input-groom-en').value = weddingData.groomEn;
+            document.getElementById('input-bride-kh').value = weddingData.brideKh;
+            document.getElementById('input-bride-en').value = weddingData.brideEn;
+            document.getElementById('input-groom-parents').value = weddingData.groomParents;
+            document.getElementById('input-bride-parents').value = weddingData.brideParents;
+            document.getElementById('input-venue').value = weddingData.venueName;
+            document.getElementById('details-modal').classList.remove('hidden');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+        }
+
+        document.getElementById('details-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            weddingData.groomKh = document.getElementById('input-groom-kh').value.trim() || DEFAULT_WEDDING_DATA.groomKh;
+            weddingData.groomEn = document.getElementById('input-groom-en').value.trim() || DEFAULT_WEDDING_DATA.groomEn;
+            weddingData.brideKh = document.getElementById('input-bride-kh').value.trim() || DEFAULT_WEDDING_DATA.brideKh;
+            weddingData.brideEn = document.getElementById('input-bride-en').value.trim() || DEFAULT_WEDDING_DATA.brideEn;
+            weddingData.groomParents = document.getElementById('input-groom-parents').value.trim() || DEFAULT_WEDDING_DATA.groomParents;
+            weddingData.brideParents = document.getElementById('input-bride-parents').value.trim() || DEFAULT_WEDDING_DATA.brideParents;
+            weddingData.venueName = document.getElementById('input-venue').value.trim() || DEFAULT_WEDDING_DATA.venueName;
+
+            saveWeddingData();
+            renderAllContent();
+            closeDetailsModal();
+            showToast("បានរក្សាទុកព័ត៌មានថ្មី! • Couple details saved!");
+        });
+
+        function resetCustomData() {
+            localStorage.removeItem(CUSTOM_STORAGE_KEY);
+            weddingData = JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+            renderAllContent();
+            showToast("បានកំណត់រូបភាព និងឈ្មោះដើមឡើងវិញ • Reset to default!");
+        }
+
+        /* -------------------------------------------------------------------
+           5. COUNTDOWN TIMER & SCROLL REVEAL
+        ------------------------------------------------------------------- */
+        function updateCountdown() {
+            const target = new Date(weddingData.weddingDateISO).getTime();
+            const diff = Math.max(0, target - Date.now());
+
+            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* -------------------------------------------------------------------
+           6. LIGHTBOX & SHARE LINK
+        ------------------------------------------------------------------- */
+        let currentPhotoIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            const item = weddingData.gallery[index];
+            document.getElementById('lightbox-img').src = item.src;
+            document.getElementById('lightbox-caption').textContent = item.caption;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightbox(dir) {
+            currentPhotoIndex = (currentPhotoIndex + dir + weddingData.gallery.length) % weddingData.gallery.length;
+            openLightbox(currentPhotoIndex);
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Toast & Share Link
+        let toastTimer;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            clearTimeout(toastTimer);
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3400);
+        }
+
+        document.getElementById('share-btn').addEventListener('click', async() => {
+            const shareUrl = window.location.href;
+            const shareTitle = `សិរីមង្គលអាពាហ៍ពិពាហ៍ | ${weddingData.groomKh} & ${weddingData.brideKh}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (err) {}
+            }
+
+            const temp = document.createElement('textarea');
+            temp.value = shareUrl;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast("បានចម្លងតំណភ្ជាប់ធៀបការ! • Invitation link copied!");
+            } catch (e) {}
+            document.body.removeChild(temp);
+        });
+    </script>
+</body>
+
+</html>
